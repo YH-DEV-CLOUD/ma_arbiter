@@ -1,0 +1,34 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# ROS2 build artefacts
+build/
+install/
+log/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editors and OS noise
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local runtime output
+*.log
+logs/
+*.jsonl.bak
+
+# Coverage / test output
+.pytest_cache/
+.coverage
+htmlcov/

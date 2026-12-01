@@ -1,0 +1,49 @@
+# arbiter.yaml
+# Arbitration system parameters. Restart the node after editing; dynamic
+# parameters are not implemented.
+#
+# The rationale for these thresholds is in docs/hysteresis_note.md:
+#   0.45 / 0.60 / 0.15 were calibrated on 2026-11-08 against 12 clips of icy
+#   pavement footage. Do not change them casually; run all 12 clips first.
+
+ma_arbiter:
+  ros__parameters:
+    # ---- Three-level decision ----
+    slip_high_max: 0.20        # below this slip probability counts as high confidence
+    slip_low_min: 0.45         # above this drops to low confidence
+    asr_high_min: 0.85         # above this voice confidence counts as high confidence
+    asr_low_max: 0.60          # below this drops to low confidence
+    hyst_band: 0.15            # hysteresis band, relative width
+
+    # ---- Level change confirmation ----
+    # Downward is fast (3 frames = 60ms), upward is slow (12 confirm frames,
+    # 14 frames = 280ms in practice once the 3-frame vote window is included).
+    # The other way round makes the level jump back and forth on the slightest
+    # jitter and drives the user mad with alerts.
+    down_confirm_cycles: 3
+    up_confirm_cycles: 12          # plus vote window 3 - 1 => 14 frames = 280ms
+
+    # ---- Sensors ----
+    sensor_fail_thr: 0.35      # health below this is judged low immediately
+    sensor_timeout_ms: 300     # no data for this long counts as offline
+
+    # ---- Evaluator ----
+    slip_window_frames: 15     # sliding window: 5 frames jitters, 15 is stable
+    tick_hz: 50.0
+
+multi_lang_listener:
+  ros__parameters:
+    primary_topic: "/asr/en/confidence"
+    backup_topic: "/asr/es/confidence"
+    trigger_thr: 0.70
+    degrade_thr: 0.35
+    stale_sec: 2.0
+    vote_window: 3
+    simulate: false
+
+degrade_announcer:
+  ros__parameters:
+    lang: "en"
+    log_dir: "~/.ma_arbiter/logs"
+    announce_cooldown_sec: 3.0
+    repeat_times: 1

@@ -1,0 +1,25 @@
+# io.yaml
+# Audio-side parameters. With simulate enabled no microphone is read, which is
+# used to exercise the pipeline on a local x86 machine.
+
+multi_lang_listener:
+  ros__parameters:
+    primary_topic: "/asr/en/confidence"
+    backup_topic: "/asr/es/confidence"
+    # 0.70 is measured: lower triggers on wind noise, higher is missed while
+    # wearing a face mask
+    trigger_thr: 0.70
+    # Below 0.35 this channel is considered effectively dead
+    degrade_thr: 0.35
+    stale_sec: 2.0
+    vote_window: 3
+    simulate: false
+
+degrade_announcer:
+  ros__parameters:
+    # en or es. Follows the user setting; it does not switch automatically.
+    lang: "en"
+    log_dir: "~/.ma_arbiter/logs"
+    # 3 second cooldown: do not repeat the same degradation over and over
+    announce_cooldown_sec: 3.0
+    repeat_times: 1
