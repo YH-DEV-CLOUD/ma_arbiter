@@ -32,3 +32,13 @@ logs/
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Credentials and secrets — never commit these
+.env
+.env.*
+*.token
+*.pem
+*.key
+github_token
+secrets.yaml
+credentials.json
